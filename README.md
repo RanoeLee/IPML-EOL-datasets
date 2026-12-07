@@ -1,89 +1,41 @@
-# IPML-Motor-Dataset
+# IPML-EOL datasets
 
-This repository provides the validation set and evaluation-only package for the IPML-Motor dataset.
+Test sets for **MotorEol** and **FCEol**, released for end-of-line (EOL) anomaly detection evaluation.
 
-At the current stage, this repository is intended as a public placeholder for dataset access and validation benchmarking. Only the validation split and evaluation-related files are released. The full training code, full dataset, and complete experimental configurations will be released after paper acceptance.
+## Download
 
-## Repository Status
+The MotorEol and FCEol test sets are distributed together through Baidu Netdisk.
 
-| Component                        | Status                                |
-| -------------------------------- | ------------------------------------- |
-| Validation set                   | Available                             |
-| Dataset manifest                 | Available                             |
-| Evaluation protocol              | Available                             |
-| Evaluation-only scripts          | To be added                           |
-| Training code                    | To be released after paper acceptance |
-| Full dataset                     | To be released after paper acceptance |
-| Full experimental configurations | To be released after paper acceptance |
+| Item | Details |
+| --- | --- |
+| Archive | `Motor&FC_test_set.tar.gz` |
+| Download | [Baidu Netdisk](https://pan.baidu.com/s/1wgP6qHpy036xuqYCvPCetw?pwd=IPML) |
+| Extraction code | `IPML` |
 
-## Dataset Description
+Download the archive and extract it locally:
 
-IPML-Motor is a sample-level anomaly detection dataset for motor condition monitoring under realistic contaminated training scenarios.
-
-The currently released validation set contains normal and abnormal motor samples from multiple machine IDs. Each sample is associated with a sample-level label and metadata.
-
-## Validation Set
-
-The validation set will be provided through the GitHub Release page rather than being directly stored in this repository.
-
-Expected release files:
-
-```text
-ipml_motor_validation_set_v0.1.0.zip
-val_manifest.csv
-checksums_sha256.txt
+```bash
+tar -xzf 'Motor&FC_test_set.tar.gz'
 ```
 
-The manifest file provides metadata for each validation sample, including:
+## Release plan
 
-```text
-sample_id
-machine_id
-label
-file_path
-```
+The test sets are being made available first. At manuscript submission, we plan to release pretrained model weights in the accompanying code repository, together with the evaluation instructions, so that reviewers and other researchers can evaluate the released models on these test sets without retraining.
 
-## Evaluation
+The code repository and weight download links will be added here when they are available.
 
-This repository will provide an evaluation-only package for calculating standard sample-level anomaly detection metrics, including:
+| Resource | Availability |
+| --- | --- |
+| MotorEol and FCEol test sets | Download link above |
+| Evaluation code and instructions | Planned for manuscript submission |
+| Pretrained model weights | Planned for manuscript submission |
 
-* AUROC
-* AUPRC
-* best F1
-* precision
-* recall
-* decision threshold
+## Evaluation protocol
 
-Users can evaluate their own anomaly scores by preparing a score file in the following format:
+Use the released test sets for final evaluation. Keep model weights, preprocessing, score definitions, and any decision thresholds fixed before evaluating the test labels. Fit preprocessing statistics on the training data, and choose thresholds or hyperparameters using the designated development protocol.
 
-```csv
-sample_id,score
-id_00_0001,0.123
-id_00_0002,0.587
-id_02_0001,0.032
-```
+For reproducible comparisons, report the dataset version, checkpoint, evaluation configuration, and metrics. The accompanying code release will specify the commands and required model assets.
 
-## Release Plan
+## Updates
 
-| Stage                  | Content                                         |
-| ---------------------- | ----------------------------------------------- |
-| Current release        | Validation set and metadata                     |
-| Next update            | Evaluation-only scripts                         |
-| After paper acceptance | Full implementation and training configurations |
-
-## Citation
-
-If you use this validation set or evaluation package, please cite our paper:
-
-```bibtex
-@article{ipmlmotor2026,
-  title   = {To be updated},
-  author  = {To be updated},
-  journal = {To be updated},
-  year    = {2026}
-}
-```
-
-## License
-
-The license information will be updated before the official dataset release.
+This repository will host download links and release information for the datasets. Model weights and evaluation code will be maintained in the accompanying code repository.
