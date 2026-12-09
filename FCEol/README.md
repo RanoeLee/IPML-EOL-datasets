@@ -6,7 +6,7 @@ The independent FCEol package contains this dataset's fixed validation and test 
 
 ## Download
 
-[Download FCEol validation and test sets](https://github.com/RanoeLee/IPML-EOL-datasets/releases/download/untagged-16e81edf67153b76384d/FCEol_val_test_v1.tar.gz).
+[Download FCEol validation and test sets](https://github.com/RanoeLee/IPML-EOL-datasets/releases/download/val-test-v1-20261209/FCEol_val_test_v1.tar.gz).
 
 | Item | Details |
 | --- | --- |

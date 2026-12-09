@@ -6,7 +6,7 @@ The independent MotorEol package contains this dataset's fixed validation and te
 
 ## Download
 
-[Download MotorEol validation and test sets](https://github.com/RanoeLee/IPML-EOL-datasets/releases/download/untagged-16e81edf67153b76384d/MotorEol_val_test_v1.tar.gz).
+[Download MotorEol validation and test sets](https://github.com/RanoeLee/IPML-EOL-datasets/releases/download/val-test-v1-20261209/MotorEol_val_test_v1.tar.gz).
 
 | Item | Details |
 | --- | --- |
