@@ -1,6 +1,6 @@
 # MotorEol (Motor)
 
-[All IPML-EOL datasets](../README.md)
+[Dataset overview](../README.md)
 
 The independent MotorEol package contains this dataset's fixed validation and test products for product-level end-of-line anomaly detection evaluation.
 
@@ -45,4 +45,6 @@ Each product is one NumPy file. Labels are product-level: 0 = normal and 1 = abn
 
 Use val for development and test for final evaluation. Fit preprocessing statistics on training data. Freeze model weights, preprocessing, score definitions, hyperparameters, and decision thresholds before evaluating test labels. Report the MotorEol release version, archive checksum, checkpoint, evaluation configuration, and metrics.
 
-Evaluation instructions and pretrained model weights are planned for the accompanying code repository at manuscript submission.
+Evaluation code and instructions are available in [NREM](https://github.com/RanoeLee/NREM).
+
+The Motor training set will be publicly released upon acceptance of the accompanying NREM manuscript. Training samples and pretrained weights are not included in this validation/test package.

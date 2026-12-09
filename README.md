@@ -1,39 +1,32 @@
 # IPML-EOL datasets
 
-Product-level validation and test sets for end-of-line (EOL) anomaly detection evaluation.
+## MotorEol
 
-## Datasets
+Product-level motor validation and test data for end-of-line anomaly detection evaluation.
 
-FCEol (FC) and MotorEol (Motor) are distributed as independent packages. Each package contains only its own validation (`val`) and test (`test`) products, labels, manifests, and SHA-256 checksums.
-
-| Dataset | Documentation | Package | Download |
-| --- | --- | --- | --- |
-| FCEol (FC) | [FCEol dataset](FCEol/README.md) | `FCEol_val_test_v1.tar.gz` | [Download FC](https://github.com/RanoeLee/IPML-EOL-datasets/releases/download/val-test-v1-20261209/FCEol_val_test_v1.tar.gz) |
-| MotorEol (Motor) | [MotorEol dataset](MotorEol/README.md) | `MotorEol_val_test_v1.tar.gz` | [Download Motor](https://github.com/RanoeLee/IPML-EOL-datasets/releases/download/val-test-v1-20261209/MotorEol_val_test_v1.tar.gz) |
-
-| Dataset | val products (normal / abnormal) | test products (normal / abnormal) |
-| --- | ---: | ---: |
-| FCEol | 600 (420 / 180) | 400 (280 / 120) |
-| MotorEol | 600 (300 / 300) | 400 (200 / 200) |
-
-The packages preserve the existing validation/test sample membership and waveform bytes. Training data are not included. Validation was added from the frozen development release; test was taken from the frozen test export.
-
-## Existing combined test download
-
-The previous combined test archive remains available during the transition to independent validation/test downloads.
-
-| Item | Details |
+| Resource | Link |
 | --- | --- |
-| Archive | `Motor&FC_test_set.tar.gz` |
-| Download | [Baidu Netdisk](https://pan.baidu.com/s/1wgP6qHpy036xuqYCvPCetw?pwd=IPML) |
-| Extraction code | `IPML` |
+| Dataset documentation | [MotorEol](MotorEol/README.md) |
+| Validation/test package | [Download MotorEol](https://github.com/RanoeLee/IPML-EOL-datasets/releases/download/val-test-v1-20261209/MotorEol_val_test_v1.tar.gz) |
+| Release and checksums | [GitHub Release](https://github.com/RanoeLee/IPML-EOL-datasets/releases/tag/val-test-v1-20261209) |
+| NREM code and evaluation instructions | [NREM](https://github.com/RanoeLee/NREM) |
 
-```bash
-tar -xzf 'Motor&FC_test_set.tar.gz'
-```
+| Split | Products | Normal | Abnormal |
+| --- | ---: | ---: | ---: |
+| val | 600 | 300 | 300 |
+| test | 400 | 200 | 200 |
+
+The package contains this dataset's fixed validation/test products, explicit
+JSON labels, membership manifests, and SHA-256 checksums. Existing sample
+membership and waveform bytes are preserved.
+
+**The Motor training set will be publicly released upon acceptance of the
+accompanying NREM manuscript.** Training samples and pretrained weights are
+not included in the current validation/test package.
 
 ## Evaluation protocol
 
-Fit preprocessing statistics on training data. Use validation for development, including hyperparameter and decision-threshold selection. Freeze preprocessing, model weights, score definitions, and thresholds before final test evaluation.
-
-Report the dataset version, archive checksum, checkpoint, evaluation configuration, and metrics. At manuscript submission, pretrained model weights and evaluation instructions are planned for the accompanying code repository. Links will be added when released.
+Fit preprocessing and reference statistics on training data. Use validation
+for development. Freeze model weights, preprocessing, scoring, hyperparameters,
+and decision thresholds before final test evaluation. Report the dataset
+version, archive checksum, checkpoint, evaluation configuration, and metrics.
